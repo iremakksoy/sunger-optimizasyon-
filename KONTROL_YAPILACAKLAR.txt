@@ -1,0 +1,66 @@
+═══════════════════════════════════════════════════════════════
+   ✅ KURULUM ADIMLARI KONTROLÜ - YAPILACAKLAR
+═══════════════════════════════════════════════════════════════
+
+SİZE HAZIRLADIĞIM KONTROL DOSYALARI:
+───────────────────────────────────────────────────────────────
+
+1. KONTROL_ADIMLAR.md
+   → Detaylı kontrol listesi (her adım için)
+
+2. KONTROL_TUM_ADIMLAR.bat
+   → Otomatik kontrol scripti (çift tıklayın!)
+
+3. DETAYLI_KONTROL.md
+   → Çok detaylı kontrol rehberi
+
+═══════════════════════════════════════════════════════════════
+   HIZLI KONTROL (2 YÖNTEM)
+═══════════════════════════════════════════════════════════════
+
+YÖNTEM 1: Otomatik Kontrol Scripti (KOLAY!)
+───────────────────────────────────────────────────────────────
+1. KONTROL_TUM_ADIMLAR.bat dosyasına çift tıklayın
+2. Script otomatik olarak tüm adımları kontrol edecek
+3. Sonuçları göreceksiniz
+
+YÖNTEM 2: Manuel Kontrol (DETAYLI)
+───────────────────────────────────────────────────────────────
+KONTROL_ADIMLAR.md dosyasını açın ve her adımı kontrol edin
+
+═══════════════════════════════════════════════════════════════
+   KONTROL EDİLECEK ADIMLAR
+═══════════════════════════════════════════════════════════════
+
+✅ ADIM 1: Backend .env Dosyası
+   → C:\Users\USER\PROJEVTYS\backend\.env var mı?
+
+✅ ADIM 2: Frontend .env Dosyası
+   → C:\Users\USER\PROJEVTYS\frontend\.env var mı?
+
+✅ ADIM 3: Veritabanı Migration (Users Tablosu)
+   → pgAdmin'de users tablosu var mı?
+
+✅ ADIM 4: Backend Paketleri
+   → Python paketleri yüklü mü?
+
+✅ ADIM 5: Frontend Paketleri
+   → node_modules klasörü var mı?
+
+✅ ADIM 6: Google Cloud Console
+   → OAuth credentials oluşturuldu mu?
+   → Client ID ve Secret .env dosyalarına eklendi mi?
+
+═══════════════════════════════════════════════════════════════
+   HEMEN ŞİMDİ YAPIN
+═══════════════════════════════════════════════════════════════
+
+1. KONTROL_TUM_ADIMLAR.bat dosyasına çift tıklayın
+   → Otomatik kontrol yapacak
+
+2. Sonuçları bana söyleyin:
+   → Hangi adımlar tamamlanmış?
+   → Hangi adımlar eksik?
+
+═══════════════════════════════════════════════════════════════
+

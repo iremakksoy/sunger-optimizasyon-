@@ -1,0 +1,102 @@
+═══════════════════════════════════════════════════════════════
+   🚀 GOOGLE LOGIN KURULUMU - HIZLI BAŞLANGIÇ
+═══════════════════════════════════════════════════════════════
+
+📖 DETAYLI REHBER: KURULUM_ADIM_ADIM.md dosyasını açın!
+
+═══════════════════════════════════════════════════════════════
+   1️⃣  OTOMATİK KURULUM (Paketleri Yükle)
+═══════════════════════════════════════════════════════════════
+
+KURULUM_OTOMATIK.bat dosyasına çift tıklayın.
+Bu script:
+  ✓ Backend paketlerini yükler
+  ✓ Frontend paketlerini yükler
+  ✓ .env dosyalarını kontrol eder
+
+═══════════════════════════════════════════════════════════════
+   2️⃣  MANUEL ADIMLAR (Sizin Yapmanız Gerekenler)
+═══════════════════════════════════════════════════════════════
+
+ADIM 1: Backend .env Dosyası Oluştur
+─────────────────────────────────────
+1. Windows Explorer'da açın: C:\Users\USER\PROJEVTYS\backend
+2. Yeni Metin Belgesi oluşturun
+3. Dosya adını değiştirin: .env (nokta ile başlamalı!)
+4. İçine şunu yazın:
+
+DB_HOST=localhost
+DB_NAME=sponge_optimization
+DB_USER=postgres
+DB_PASSWORD=irem123
+DB_PORT=5432
+DEBUG=True
+GOOGLE_CLIENT_ID=henuz_eklenmedi
+GOOGLE_CLIENT_SECRET=henuz_eklenmedi
+JWT_SECRET_KEY=bu_bir_test_secret_key_32_karakter_uzunlugunda_olmali_minimum
+JWT_ALGORITHM=HS256
+JWT_ACCESS_TOKEN_EXPIRE_MINUTES=1440
+
+
+ADIM 2: Frontend .env Dosyası Oluştur
+──────────────────────────────────────
+1. Windows Explorer'da açın: C:\Users\USER\PROJEVTYS\frontend
+2. Yeni Metin Belgesi oluşturun
+3. Dosya adını değiştirin: .env
+4. İçine şunu yazın:
+
+VITE_API_URL=http://localhost:8000/api
+VITE_GOOGLE_CLIENT_ID=henuz_eklenmedi
+
+
+ADIM 3: Veritabanı Migration
+─────────────────────────────
+pgAdmin ile (En Kolay):
+1. pgAdmin'i açın
+2. sponge_optimization veritabanına sağ tıklayın
+3. "Query Tool" seçin
+4. database_migration_add_users.sql dosyasını açın
+5. İçeriğini kopyalayıp Query Tool'a yapıştırın
+6. F5 ile çalıştırın
+
+
+ADIM 4: Google Cloud Console (EN ÖNEMLİSİ!)
+────────────────────────────────────────────
+1. https://console.cloud.google.com/ adresine gidin
+2. Gmail hesabınızla giriş yapın
+3. Yeni proje oluşturun: "Sünger Optimizasyon"
+4. Sol menüden: "APIs & Services" > "OAuth consent screen"
+5. Bilgileri doldurup kaydedin
+6. "Credentials" (Kimlik Bilgileri) sayfasına gidin
+7. "Create Credentials" > "OAuth client ID" seçin
+8. "Web application" seçin
+9. Yetkili JavaScript kaynakları ekleyin:
+   - http://localhost:3000
+   - http://localhost:8000
+10. Yetkili yönlendirme URI'leri ekleyin:
+    - http://localhost:3000/auth/google/callback
+    - http://localhost:8000/api/auth/google/callback
+11. "Create" butonuna tıklayın
+12. Çıkan Client ID ve Client Secret'ı kopyalayın
+13. Backend .env dosyasına ekleyin:
+    GOOGLE_CLIENT_ID=kopyaladiginiz_client_id
+    GOOGLE_CLIENT_SECRET=kopyaladiginiz_client_secret
+14. Frontend .env dosyasına ekleyin:
+    VITE_GOOGLE_CLIENT_ID=kopyaladiginiz_client_id
+
+═══════════════════════════════════════════════════════════════
+   ✅ TAMAMLANDI!
+═══════════════════════════════════════════════════════════════
+
+Test Etmek İçin:
+1. Backend'i başlatın: cd backend && python main.py
+2. Frontend'i başlatın: cd frontend && npm run dev
+3. Tarayıcıda açın: http://localhost:3000
+4. Gmail ile giriş yapın!
+
+═══════════════════════════════════════════════════════════════
+
+⚠️  DETAYLI REHBER İÇİN: KURULUM_ADIM_ADIM.md dosyasını açın!
+
+═══════════════════════════════════════════════════════════════
+

@@ -1,0 +1,40 @@
+═══════════════════════════════════════════════════════════════
+   ❌ "Giriş yapılırken hata oluştu" - HEMEN YAPILACAKLAR
+═══════════════════════════════════════════════════════════════
+
+🎯 SORUN: Users tablosu yok!
+
+═══════════════════════════════════════════════════════════════
+   ✅ HEMEN ŞİMDİ YAPIN:
+═══════════════════════════════════════════════════════════════
+
+1. pgAdmin'i açın
+
+2. Sol menüden "sponge_optimization" veritabanına tıklayın
+
+3. Sağ tıklayın ve "Query Tool" seçin
+
+4. Bu dosyayı açın:
+   C:\Users\USER\PROJEVTYS\database_migration_add_users.sql
+
+5. İçeriğini kopyalayın (Ctrl+A, Ctrl+C)
+
+6. pgAdmin Query Tool'a yapıştırın (Ctrl+V)
+
+7. F5 tuşuna basın
+
+8. "Success" mesajını görünce tamamlandı!
+
+
+═══════════════════════════════════════════════════════════════
+   🔄 SONRA:
+═══════════════════════════════════════════════════════════════
+
+1. Backend'i yeniden başlatın (Ctrl+C, sonra python main.py)
+2. Frontend'i yeniden başlatın (Ctrl+C, sonra npm run dev)
+3. Tarayıcıyı yenileyin (F5)
+4. Giriş yapmayı tekrar deneyin!
+
+
+═══════════════════════════════════════════════════════════════
+

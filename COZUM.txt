@@ -1,0 +1,86 @@
+═══════════════════════════════════════════════════════════════
+  SORUN: "localhost bağlanmayı reddetti" - ÇÖZÜM
+═══════════════════════════════════════════════════════════════
+
+SORUN: Backend çalışmıyor veya bağlanamıyor.
+
+ÇÖZÜM ADIMLARI:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. BACKEND BAĞIMLILIKLARINI YÜKLE:
+──────────────────────────────────────────────────────────────────
+   
+   cd backend
+   pip install fastapi uvicorn[standard] python-multipart
+   pip install psycopg2-binary pandas openpyxl python-dotenv
+   
+──────────────────────────────────────────────────────────────────
+
+2. BACKEND'İ BAŞLAT:
+──────────────────────────────────────────────────────────────────
+
+   cd backend
+   python main.py
+   
+   VEYA
+   
+   python baslat_hizli.py
+   
+──────────────────────────────────────────────────────────────────
+
+3. BACKEND ÇALIŞTIĞINI KONTROL ET:
+──────────────────────────────────────────────────────────────────
+
+   Tarayıcıda aç:
+   http://localhost:8000/docs
+   
+   VEYA
+   
+   http://localhost:8000/health
+   
+──────────────────────────────────────────────────────────────────
+
+4. FRONTEND'İ BAŞLAT (YENİ TERMINAL):
+──────────────────────────────────────────────────────────────────
+
+   cd frontend
+   npm install
+   npm run dev
+   
+──────────────────────────────────────────────────────────────────
+
+5. WEB UYGULAMASINI AÇ:
+──────────────────────────────────────────────────────────────────
+
+   http://localhost:3000
+   
+═══════════════════════════════════════════════════════════════
+
+HIZLI BAŞLATMA (OTOMATIK):
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+BASLA_DUZGUN.bat dosyasına çift tıklayın!
+
+Bu script:
+- Backend bağımlılıklarını kontrol eder
+- Backend'i başlatır
+- Frontend'i başlatır
+- Hataları gösterir
+
+═══════════════════════════════════════════════════════════════
+
+SORUN DEVAM EDİYORSA:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. PostgreSQL servisinin çalıştığından emin olun:
+   
+   Get-Service -Name *postgres*
+   
+2. Port 8000'in boş olduğundan emin olun:
+   
+   netstat -ano | findstr :8000
+   
+3. Backend terminal çıktısındaki hata mesajını kontrol edin
+
+═══════════════════════════════════════════════════════════════
+

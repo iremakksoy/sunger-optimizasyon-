@@ -1,0 +1,73 @@
+═══════════════════════════════════════════════════════════════
+   BACKEND .env DOSYASI - TAM ÖRNEK
+═══════════════════════════════════════════════════════════════
+
+Backend .env dosyasına şu satırları yazın:
+
+───────────────────────────────────────────────────────────────
+# PostgreSQL Veritabanı Ayarları
+DB_HOST=localhost
+DB_NAME=sponge_optimization
+DB_USER=postgres
+DB_PASSWORD=irem123
+DB_PORT=5432
+
+# Uygulama Ayarları
+DEBUG=True
+
+# Google OAuth Ayarları (Google Cloud Console'dan alacaksınız)
+GOOGLE_CLIENT_ID=henuz_eklenmedi
+GOOGLE_CLIENT_SECRET=henuz_eklenmedi
+
+# JWT Token Ayarları (ÖNEMLİ!)
+JWT_SECRET_KEY=bu_bir_test_secret_key_32_karakter_uzunlugunda_olmali_minimum
+JWT_ALGORITHM=HS256
+JWT_ACCESS_TOKEN_EXPIRE_MINUTES=1440
+───────────────────────────────────────────────────────────────
+
+═══════════════════════════════════════════════════════════════
+   JWT_SECRET_KEY AÇIKLAMASI
+═══════════════════════════════════════════════════════════════
+
+JWT_SECRET_KEY:
+  → Bu, JWT token'ları imzalamak için kullanılan gizli anahtardır
+  → En az 32 karakter uzunluğunda olmalıdır
+  → Güvenlik için rastgele ve karmaşık olmalıdır
+  → Test için yukarıdaki örnek kullanılabilir
+  → Production'da mutlaka değiştirin!
+
+JWT_ALGORITHM:
+  → HS256 (varsayılan, değiştirmeyin)
+
+JWT_ACCESS_TOKEN_EXPIRE_MINUTES:
+  → Token'ın kaç dakika geçerli olacağı
+  → 1440 = 24 saat (varsayılan)
+  → İsterseniz değiştirebilirsiniz
+
+═══════════════════════════════════════════════════════════════
+   ÖRNEK JWT_SECRET_KEY DEĞERLERİ
+═══════════════════════════════════════════════════════════════
+
+Test için (kopyalayıp kullanabilirsiniz):
+───────────────────────────────────────────────────────────────
+JWT_SECRET_KEY=sunger_optimizasyon_projesi_secret_key_2025_guvenli
+───────────────────────────────────────────────────────────────
+
+VEYA daha güvenli bir örnek:
+───────────────────────────────────────────────────────────────
+JWT_SECRET_KEY=a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9t0u1v2w3x4y5z6
+───────────────────────────────────────────────────────────────
+
+═══════════════════════════════════════════════════════════════
+   ÖNEMLİ NOTLAR
+═══════════════════════════════════════════════════════════════
+
+⚠️  JWT_SECRET_KEY çok hassas bir bilgidir!
+   → Kimseyle paylaşmayın
+   → Git'e commit etmeyin (.env dosyası .gitignore'da olmalı)
+   → Production'da mutlaka güçlü bir key kullanın
+
+✅ Test için yukarıdaki örnekleri kullanabilirsiniz
+
+═══════════════════════════════════════════════════════════════
+

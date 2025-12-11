@@ -1,0 +1,69 @@
+═══════════════════════════════════════════════════════════════
+  "LOCALHOST BAĞLANMAYI REDDETTİ" HATASI - ÇÖZÜM
+═══════════════════════════════════════════════════════════════
+
+SORUN: Backend çalışmıyor!
+
+ÇÖZÜM:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. ACIL_COZUM.bat dosyasına çift tıklayın
+   VEYA
+   
+2. Terminal'de şu komutları çalıştırın:
+   
+   cd backend
+   pip install fastapi uvicorn python-multipart
+   python main.py
+   
+3. Backend başladığında (yeni bir pencere açılır):
+   
+   - Pencereyi KAPATMAYIN
+   - Hata var mı kontrol edin
+   
+4. Tarayıcıda test edin:
+   
+   http://localhost:8000/docs
+   
+   Eğer açılıyorsa backend çalışıyor demektir!
+   
+5. Frontend'i başlatın (YENİ TERMINAL):
+   
+   cd frontend
+   npm run dev
+   
+6. Web uygulamasını açın:
+   
+   http://localhost:3000
+
+═══════════════════════════════════════════════════════════════
+
+SORUN DEVAM EDİYORSA:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. PostgreSQL servisi çalışıyor mu?
+   
+   PowerShell'de:
+   Get-Service -Name *postgres*
+   
+   Çalışmıyorsa:
+   Start-Service postgresql-x64-14
+
+2. Backend terminal penceresindeki hata mesajını okuyun
+   ve paylaşın
+
+3. COZUM.txt dosyasına bakın
+
+═══════════════════════════════════════════════════════════════
+
+HIZLI TEST:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Backend çalışıyor mu test etmek için:
+
+   http://localhost:8000/health
+   
+açın. Eğer JSON yanıt görüyorsanız backend çalışıyor!
+
+═══════════════════════════════════════════════════════════════
+

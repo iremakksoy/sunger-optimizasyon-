@@ -1,0 +1,68 @@
+═══════════════════════════════════════════════════════════════
+  SÜNGER KESİM OPTİMİZASYONU PROJESİ - KONUM BİLGİSİ
+═══════════════════════════════════════════════════════════════
+
+📍 PROJE KONUMU:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+C:\Users\USER\PROJEVTYS\
+
+📂 PROJE İÇERİĞİ:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📋 ANA DOSYALAR:
+  ✅ database_schema.sql          - PostgreSQL veritabanı şeması (16 KB)
+  ✅ excel_loader.py              - Excel yükleme scripti (18 KB)
+  ✅ setup_database.py            - Veritabanı kurulum scripti (10 KB)
+  ✅ load_excel_data.py           - Excel verilerini yükleyen script (2 KB)
+
+📊 VERİ DOSYALARI:
+  ✅ Produc.xlsx                  - Ürün kataloğu (3.9 MB)
+  ✅ test_siparis_dokumu.xlsx     - Sipariş verileri (226 KB)
+
+📚 DOKÜMANTASYON:
+  ✅ README.md                    - Ana proje dokümantasyonu
+  ✅ README_VERITABANI.md         - Veritabanı dokümantasyonu
+  ✅ PROJE_DURUMU.md              - Proje durum raporu
+  ✅ example_queries.sql          - Örnek SQL sorguları
+
+🔧 YARDIMCI DOSYALAR:
+  ✅ requirements.txt             - Python bağımlılıkları
+  ✅ check_excel_columns.py       - Excel analiz scripti
+  ✅ check_excel_detailed.py      - Detaylı Excel analizi
+
+💾 VERİTABANI BİLGİLERİ:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  Veritabanı Adı:    sponge_optimization
+  Sunucu:            localhost
+  Port:              5432
+  Kullanıcı:         postgres
+  Şifre:             irem123
+
+📊 YÜKLENEN VERİLER:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  ✅ Ürünler:         34,609 kayıt
+  ✅ Müşteriler:      116 kayıt
+  ✅ Siparişler:      451 kayıt
+  ✅ Sipariş Kalemleri: 1,369 kayıt
+
+🚀 PROJEYİ ÇALIŞTIRMAK İÇİN:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Veritabanına Bağlan:
+   psql -U postgres -d sponge_optimization
+
+2. Verileri Tekrar Yüklemek İçin:
+   python load_excel_data.py
+
+3. Veritabanını Yeniden Kurmak İçin:
+   python setup_database.py
+
+📁 PROJE KLASÖRÜ:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Tam Yol: C:\Users\USER\PROJEVTYS\
+
+Windows Explorer'da açmak için:
+  explorer C:\Users\USER\PROJEVTYS
+
+═══════════════════════════════════════════════════════════════
+

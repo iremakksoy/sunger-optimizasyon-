@@ -1,0 +1,52 @@
+╔═══════════════════════════════════════════════════════════╗
+║           ✅ PROJE BAŞLATILDI!                           ║
+╚═══════════════════════════════════════════════════════════╝
+
+🌐 Frontend (Web Uygulaması):
+   → http://localhost:3000
+
+🔧 Backend API:
+   → http://localhost:8000
+
+📚 API Dokümantasyonu:
+   → http://localhost:8000/docs
+
+═══════════════════════════════════════════════════════════
+
+📊 VERİ DURUMU:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   ✓ 34,609 Ürün (Product.xlsx)
+   ✓ 451 Sipariş (test_siparis_dokumu.xlsx)
+   ✓ 1,369 Sipariş Kalemi
+   ✓ Eşleştirme: Ana Ürün Kodu = Stok Kodu ✅
+
+═══════════════════════════════════════════════════════════
+
+🚀 KULLANIM:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Tarayıcınızda http://localhost:3000 açın
+
+2. Sol menüden:
+   • "Ürünler" → 34,609 ürünü görüntüleyin
+   • "Siparişler" → 451 siparişi görüntüleyin
+   • "Sipariş Yükle" → Yeni sipariş yükleyin
+   • "Optimizasyon" → Kesim planı optimizasyonu yapın
+
+3. Backend çalışıyor mu kontrol:
+   → http://localhost:8000/docs
+
+═══════════════════════════════════════════════════════════
+
+⚠️  ÖNEMLİ:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   • Backend ve Frontend pencerelerini KAPATMAYIN!
+   • Her ikisi de arka planda çalışıyor olmalı
+
+═══════════════════════════════════════════════════════════
+
+✅ Proje başarıyla başlatıldı!
+   Tarayıcınızda http://localhost:3000 adresini açın.
+
+═══════════════════════════════════════════════════════════
+

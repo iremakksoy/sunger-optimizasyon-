@@ -1,0 +1,157 @@
+═══════════════════════════════════════════════════════════════
+  SÜNGER KESİM OPTİMİZASYONU - ÇALIŞTIRMA KILAVUZU
+═══════════════════════════════════════════════════════════════
+
+🚀 HIZLI BAŞLATMA (ÖNERİLEN)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. start_all.bat dosyasına çift tıklayın
+   VEYA
+   Terminal/PowerShell'de çalıştırın:
+   
+   start_all.bat
+
+Bu komut hem backend hem frontend'i otomatik başlatır!
+
+═══════════════════════════════════════════════════════════════
+
+📋 ADIM ADIM DETAYLI BAŞLATMA
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+ADIM 1: Backend'i Başlat
+───────────────────────────────────────────────────────────────
+
+Terminal/PowerShell'i açın ve şu komutları çalıştırın:
+
+    cd backend
+    python main.py
+
+Backend başladığında şu mesajı göreceksiniz:
+    ✓ Backend çalışıyor: http://localhost:8000
+
+NOT: Backend penceresini AÇIK TUTUN!
+
+───────────────────────────────────────────────────────────────
+
+ADIM 2: Frontend'i Başlat (YENİ TERMINAL)
+───────────────────────────────────────────────────────────────
+
+YENİ bir terminal/PowerShell penceresi açın:
+
+    cd frontend
+    npm install        (İlk kez çalıştırıyorsanız)
+    npm run dev
+
+Frontend başladığında şu mesajı göreceksiniz:
+    ✓ Frontend çalışıyor: http://localhost:3000
+
+───────────────────────────────────────────────────────────────
+
+ADIM 3: Web Uygulamasını Aç
+───────────────────────────────────────────────────────────────
+
+Tarayıcınızda şu adresi açın:
+
+    http://localhost:3000
+
+═══════════════════════════════════════════════════════════════
+
+🔧 İLK KEZ KURULUM
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Eğer projeyi ilk kez çalıştırıyorsanız:
+
+1. BACKEND BAĞIMLILIKLARI:
+   ───────────────────────────────────────────────────────────
+   cd backend
+   pip install -r requirements.txt
+
+2. FRONTEND BAĞIMLILIKLARI:
+   ───────────────────────────────────────────────────────────
+   cd frontend
+   npm install
+
+═══════════════════════════════════════════════════════════════
+
+✅ KONTROL LİSTESİ
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+□ PostgreSQL servisi çalışıyor mu?
+  (Servisler: postgresql-x64-14)
+
+□ Backend başladı mı?
+  → http://localhost:8000/docs açılıyor mu?
+
+□ Frontend başladı mı?
+  → http://localhost:3000 açılıyor mu?
+
+═══════════════════════════════════════════════════════════════
+
+🌐 ÖNEMLİ URL'LER
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Frontend (Web Uygulaması):
+    http://localhost:3000
+
+Backend API:
+    http://localhost:8000
+
+API Dokümantasyonu:
+    http://localhost:8000/docs
+
+Health Check:
+    http://localhost:8000/health
+
+═══════════════════════════════════════════════════════════════
+
+⚠️ SORUN GİDERME
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+SORUN: "Backend başlamıyor"
+ÇÖZÜM:
+  - PostgreSQL servisinin çalıştığından emin olun
+  - backend/.env dosyasını kontrol edin
+  - Port 8000'in boş olduğundan emin olun
+
+SORUN: "Frontend başlamıyor"
+ÇÖZÜM:
+  - Node.js kurulu olduğundan emin olun
+  - npm install çalıştırın
+  - Port 3000'in boş olduğundan emin olun
+
+SORUN: "Veritabanı bağlantı hatası"
+ÇÖZÜM:
+  - PostgreSQL servisini kontrol edin
+  - backend/config.py veya .env dosyasındaki
+    bağlantı bilgilerini kontrol edin
+
+═══════════════════════════════════════════════════════════════
+
+📞 HIZLI BAŞLATMA KOMUTLARI
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Windows:
+    start_all.bat              → Tümünü başlat
+    start_backend.bat          → Sadece backend
+    start_frontend.bat         → Sadece frontend
+
+═══════════════════════════════════════════════════════════════
+
+🎯 İLK KULLANIM
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. http://localhost:3000 adresini açın
+2. "Sipariş Yükle" sayfasına gidin
+3. Excel dosyasını sürükle-bırak yapın
+4. Tolerans ayarlayın (%5-10)
+5. "Siparişleri Yükle" butonuna tıklayın
+6. Optimizasyon çalıştırın
+7. Kesim planlarını görüntüleyin
+
+═══════════════════════════════════════════════════════════════
+
+Proje konumu: C:\Users\USER\PROJEVTYS\
+Tarih: 3 Aralık 2025
+
+═══════════════════════════════════════════════════════════════
+

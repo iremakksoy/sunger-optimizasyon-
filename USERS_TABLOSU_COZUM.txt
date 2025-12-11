@@ -1,0 +1,82 @@
+═══════════════════════════════════════════════════════════════
+   ❌ "Giriş yapılırken hata oluştu" - ÇÖZÜM
+═══════════════════════════════════════════════════════════════
+
+🎯 SORUN: Users tablosu veritabanında yok!
+
+═══════════════════════════════════════════════════════════════
+   ✅ ÇÖZÜM: Users Tablosunu Oluşturun
+═══════════════════════════════════════════════════════════════
+
+YÖNTEM 1: pgAdmin ile (EN KOLAY!)
+───────────────────────────────────────────────────────────────
+
+1. pgAdmin'i açın
+
+2. Sol menüden "sponge_optimization" veritabanına tıklayın
+
+3. Sağ tıklayın ve "Query Tool" seçin
+
+4. database_migration_add_users.sql dosyasını açın:
+   C:\Users\USER\PROJEVTYS\database_migration_add_users.sql
+
+5. Dosyanın TÜM içeriğini kopyalayın (Ctrl+A, Ctrl+C)
+
+6. pgAdmin Query Tool'a yapıştırın (Ctrl+V)
+
+7. F5 tuşuna basın veya "Execute" butonuna tıklayın
+
+8. "Success" mesajını görmelisiniz!
+
+
+YÖNTEM 2: Komut Satırı ile
+───────────────────────────────────────────────────────────────
+
+PowerShell'de:
+psql -U postgres -d sponge_optimization -f database_migration_add_users.sql
+
+(Şifre: irem123)
+
+
+═══════════════════════════════════════════════════════════════
+   ✅ Kontrol
+═══════════════════════════════════════════════════════════════
+
+Users tablosunun oluşturulduğunu kontrol edin:
+
+pgAdmin'de şu SQL'i çalıştırın:
+SELECT * FROM users LIMIT 1;
+
+Eğer boş sonuç dönerse (hata değil), tablo var demektir! ✅
+
+
+═══════════════════════════════════════════════════════════════
+   🔄 Sonraki Adımlar
+═══════════════════════════════════════════════════════════════
+
+1. ✅ Users tablosunu oluşturun (yukarıdaki adımlar)
+
+2. ✅ Backend'i yeniden başlatın:
+   → Backend penceresinde Ctrl+C
+   → cd backend
+   → python main.py
+
+3. ✅ Frontend'i yeniden başlatın:
+   → Frontend penceresinde Ctrl+C
+   → cd frontend
+   → npm run dev
+
+4. ✅ Tarayıcıyı yenileyin (F5)
+
+5. ✅ Giriş yapmayı tekrar deneyin
+
+
+═══════════════════════════════════════════════════════════════
+   ❓ Hala Çalışmıyorsa
+═══════════════════════════════════════════════════════════════
+
+Backend penceresindeki (Backend API yazan pencere) hata
+mesajını kontrol edin ve bana gönderin!
+
+═══════════════════════════════════════════════════════════════
+

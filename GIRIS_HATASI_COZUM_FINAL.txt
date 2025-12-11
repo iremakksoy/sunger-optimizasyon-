@@ -1,0 +1,75 @@
+═══════════════════════════════════════════════════════════════
+   ❌ "Giriş yapılırken hata oluştu" - KESIN ÇÖZÜM
+═══════════════════════════════════════════════════════════════
+
+🎯 EN MUHTEMEL SORUN: Users tablosu veritabanında yok!
+
+═══════════════════════════════════════════════════════════════
+   ✅ ÇÖZÜM: Users Tablosunu Oluşturun
+═══════════════════════════════════════════════════════════════
+
+ADIM 1: pgAdmin'i Açın
+───────────────────────────────────────────────────────────────
+→ pgAdmin'i açın
+
+
+ADIM 2: Veritabanına Bağlanın
+───────────────────────────────────────────────────────────────
+→ Sol menüden "sponge_optimization" veritabanına tıklayın
+→ Sağ tıklayın
+→ "Query Tool" seçin
+
+
+ADIM 3: SQL Dosyasını Açın
+───────────────────────────────────────────────────────────────
+→ Bu dosyayı Notepad ile açın:
+  C:\Users\USER\PROJEVTYS\database_migration_add_users.sql
+
+→ TÜM içeriğini kopyalayın (Ctrl+A, Ctrl+C)
+
+
+ADIM 4: SQL'i Çalıştırın
+───────────────────────────────────────────────────────────────
+→ pgAdmin Query Tool'a yapıştırın (Ctrl+V)
+→ F5 tuşuna basın VEYA "Execute" butonuna tıklayın
+→ "Success" mesajını görmelisiniz!
+
+
+ADIM 5: Kontrol Edin
+───────────────────────────────────────────────────────────────
+→ Query Tool'da şu SQL'i çalıştırın:
+  SELECT * FROM users LIMIT 1;
+
+→ Boş sonuç dönerse (hata değil), tablo var demektir! ✅
+
+
+ADIM 6: Servisleri Yeniden Başlatın
+───────────────────────────────────────────────────────────────
+1. Backend'i yeniden başlatın:
+   → Backend penceresinde Ctrl+C
+   → cd backend
+   → python main.py
+
+2. Frontend'i yeniden başlatın:
+   → Frontend penceresinde Ctrl+C
+   → cd frontend
+   → npm run dev
+
+3. Tarayıcıyı yenileyin (F5)
+
+
+ADIM 7: Giriş Yapmayı Deneyin
+───────────────────────────────────────────────────────────────
+→ http://localhost:3000 adresinde
+→ Google ile giriş yapın
+
+
+═══════════════════════════════════════════════════════════════
+   ❓ HALA ÇALIŞMIYORSA
+═══════════════════════════════════════════════════════════════
+
+Backend penceresindeki (Backend API yazan pencere) hata
+mesajlarını kontrol edin ve bana gönderin!
+
+═══════════════════════════════════════════════════════════════
+

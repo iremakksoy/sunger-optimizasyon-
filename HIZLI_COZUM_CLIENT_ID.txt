@@ -1,0 +1,78 @@
+═══════════════════════════════════════════════════════════════
+   ❌ HATA: "Missing required parameter: client_id"
+   ✅ HIZLI ÇÖZÜM
+═══════════════════════════════════════════════════════════════
+
+SORUN:
+───────────────────────────────────────────────────────────────
+Frontend .env dosyasında Google Client ID eksik veya yanlış!
+
+ÇÖZÜM (3 ADIM):
+───────────────────────────────────────────────────────────────
+
+ADIM 1: Frontend .env Dosyasını Açın
+───────────────────────────────────────────────────────────────
+1. Windows Explorer'da açın:
+   C:\Users\USER\PROJEVTYS\frontend
+
+2. .env dosyasını Notepad ile açın
+
+
+ADIM 2: Google Client ID'yi Ekleyin
+───────────────────────────────────────────────────────────────
+.env dosyasında şu satır olmalı:
+
+VITE_GOOGLE_CLIENT_ID=kopyaladiginiz_client_id_buraya
+
+Eğer şu şekildeyse:
+VITE_GOOGLE_CLIENT_ID=henuz_eklenmedi
+
+Bunu değiştirin ve Google Cloud Console'dan aldığınız 
+Client ID'yi yapıştırın.
+
+
+ADIM 3: Frontend'i YENİDEN BAŞLATIN! ⚠️
+───────────────────────────────────────────────────────────────
+.env dosyasını kaydettikten sonra:
+
+1. Frontend penceresini kapatın (Ctrl+C)
+2. Yeniden başlatın:
+   cd frontend
+   npm run dev
+
+3. Tarayıcıyı yenileyin (F5)
+
+
+═══════════════════════════════════════════════════════════════
+   GOOGLE CLIENT ID'Yİ NEREDEN BULACAKSINIZ?
+═══════════════════════════════════════════════════════════════
+
+1. Google Cloud Console'a gidin:
+   https://console.cloud.google.com/
+
+2. Projenizi seçin: "Sünger Optimizasyon"
+
+3. Sol menüden: "APIs & Services" > "Credentials"
+
+4. OAuth client ID'nizi bulun (şu şekilde görünür):
+   xxxxxx-xxxxxx.apps.googleusercontent.com
+
+5. Bu Client ID'yi kopyalayın
+
+6. Frontend .env dosyasına yapıştırın:
+   VITE_GOOGLE_CLIENT_ID=xxxxxx-xxxxxx.apps.googleusercontent.com
+
+7. Backend .env dosyasına da ekleyin:
+   GOOGLE_CLIENT_ID=xxxxxx-xxxxxx.apps.googleusercontent.com
+   GOOGLE_CLIENT_SECRET=kopyaladiginiz_client_secret_buraya
+
+
+═══════════════════════════════════════════════════════════════
+   ÖNEMLİ!
+═══════════════════════════════════════════════════════════════
+
+⚠️  .env dosyasını değiştirdikten sonra MUTLAKA frontend'i
+   yeniden başlatın! Aksi halde değişiklikler yüklenmez!
+
+═══════════════════════════════════════════════════════════════
+

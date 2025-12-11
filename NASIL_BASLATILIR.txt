@@ -1,0 +1,75 @@
+═══════════════════════════════════════════════════════════════
+   🚀 PROJE BAŞLATMA KILAVUZU
+═══════════════════════════════════════════════════════════════
+
+✅ EN KOLAY YOL:
+───────────────────────────────────────────────────────────────
+BASLA.bat dosyasına çift tıklayın!
+
+Bu dosya:
+  ✓ Backend'i başlatır (ayrı pencere)
+  ✓ Frontend'i başlatır (ayrı pencere)
+  ✓ Her şeyi otomatik yapar
+
+═══════════════════════════════════════════════════════════════
+   BAŞLATTIKTAN SONRA
+═══════════════════════════════════════════════════════════════
+
+İki pencere açılacak:
+  1. BACKEND API penceresi (kapatmayın!)
+  2. FRONTEND penceresi (kapatmayın!)
+
+Tarayıcıda açın:
+  → http://localhost:3000
+
+═══════════════════════════════════════════════════════════════
+   MANUEL BAŞLATMA (İsterseniz)
+═══════════════════════════════════════════════════════════════
+
+Terminal 1 - Backend:
+───────────────────────────────────────────────────────────────
+cd C:\Users\USER\PROJEVTYS\backend
+python main.py
+
+
+Terminal 2 - Frontend:
+───────────────────────────────────────────────────────────────
+cd C:\Users\USER\PROJEVTYS\frontend
+npm run dev
+
+═══════════════════════════════════════════════════════════════
+   ÖNEMLİ URL'LER
+═══════════════════════════════════════════════════════════════
+
+Frontend (Web Uygulaması):
+  http://localhost:3000
+
+Backend API:
+  http://localhost:8000
+
+API Dokümantasyonu:
+  http://localhost:8000/docs
+
+═══════════════════════════════════════════════════════════════
+   İLK KULLANIM
+═══════════════════════════════════════════════════════════════
+
+1. Tarayıcıda http://localhost:3000 açın
+2. Google ile giriş yapın (Gmail hesabınızla)
+3. Dashboard'u görün
+4. Sol menüden istediğiniz sayfaya gidin
+
+═══════════════════════════════════════════════════════════════
+   DURDURMA
+═══════════════════════════════════════════════════════════════
+
+Projeyi durdurmak için:
+  → İki pencereyi de kapatın
+  → VEYA her pencerede Ctrl+C yapın
+
+═══════════════════════════════════════════════════════════════
+
+🎯 ŞİMDİ: BASLA.bat dosyasına çift tıklayın!
+
+═══════════════════════════════════════════════════════════════
+
