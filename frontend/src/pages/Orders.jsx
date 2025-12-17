@@ -100,6 +100,26 @@ export default function Orders() {
     }
   }
 
+  const handleDeleteAllOrders = async () => {
+    if (!confirm('TÜM SİPARİŞLERİ SİLMEK İSTEDİĞİNİZE EMİN MİSİNİZ?\n\nBu işlem geri alınamaz! Tüm siparişler ve sipariş kalemleri kalıcı olarak silinecektir.')) {
+      return
+    }
+    
+    if (!confirm('SON KONTROL: Tüm siparişleri silmek istediğinize kesinlikle emin misiniz?')) {
+      return
+    }
+
+    try {
+      const response = await ordersAPI.deleteAll()
+      toast.success(response.data.message || 'Tüm siparişler silindi')
+      setSelectedOrders(new Set())
+      await fetchOrders()
+    } catch (error) {
+      console.error('Tüm siparişleri silme hatası:', error)
+      toast.error(error.response?.data?.detail || 'Siparişler silinirken hata oluştu')
+    }
+  }
+
   if (loading) {
     return (
       <div className="flex items-center justify-center h-64">
@@ -116,9 +136,6 @@ export default function Orders() {
           <Link to="/orders/upload" className="btn-primary">
             Yeni Sipariş Yükle
           </Link>
-          <Link to="/orders/delete-excel" className="btn-secondary">
-            Excel'den Sil
-          </Link>
           {selectedOrders.size > 0 && (
             <button
               onClick={handleBulkDelete}
@@ -126,6 +143,15 @@ export default function Orders() {
             >
               <TrashIcon className="h-5 w-5" />
               Seçilenleri Sil ({selectedOrders.size})
+            </button>
+          )}
+          {orders.length > 0 && (
+            <button
+              onClick={handleDeleteAllOrders}
+              className="btn-danger text-sm flex items-center gap-2"
+            >
+              <TrashIcon className="h-4 w-4" />
+              Tüm Siparişleri Sil
             </button>
           )}
         </div>

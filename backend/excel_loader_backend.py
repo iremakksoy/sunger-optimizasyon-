@@ -56,14 +56,36 @@ def load_orders_from_excel(excel_path, tolerance_min=5.0, tolerance_max=10.0, ex
     print(f"\n📋 Excel'deki sütunlar: {', '.join(df.columns.tolist())}")
     
     # Sütun adlarını eşleştir (farklı varyasyonları kontrol et)
-    def find_column(df, possible_names):
-        """Sütun adlarını bul (case-insensitive, kısmi eşleşme)"""
+    def find_column(df, possible_names, exact_only=False):
+        """Sütun adlarını bul (case-insensitive, tam eşleşme öncelikli)
+        
+        Args:
+            df: DataFrame
+            possible_names: Olası sütun adları listesi
+            exact_only: True ise sadece tam eşleşme kabul et (default: False)
+        """
+        # Önce tam eşleşme dene (boşluklar normalize edilmiş)
+        for col in df.columns:
+            col_str = str(col).strip()
+            for name in possible_names:
+                name_clean = name.strip()
+                # Tam eşleşme (büyük/küçük harf duyarsız, boşluk normalize)
+                if col_str.lower().replace(' ', '').replace('_', '') == name_clean.lower().replace(' ', '').replace('_', ''):
+                    return col
+                # Direkt tam eşleşme
+                if col_str.lower() == name_clean.lower():
+                    return col
+        
+        if exact_only:
+            return None
+        
+        # Tam eşleşme yoksa, kısmi eşleşme dene (sadece güvenli durumlarda)
         for col in df.columns:
             col_lower = str(col).lower().strip()
             for name in possible_names:
                 name_lower = name.lower().strip()
-                # Tam eşleşme veya kısmi eşleşme kontrolü
-                if name_lower == col_lower or name_lower in col_lower or col_lower in name_lower:
+                # Yeterince uzun ve içeriyorsa kabul et (min 5 karakter)
+                if len(name_lower) >= 5 and name_lower in col_lower:
                     return col
         return None
     
@@ -86,8 +108,59 @@ def load_orders_from_excel(excel_path, tolerance_min=5.0, tolerance_max=10.0, ex
     # Cari Kodu - Excel'deki gerçek adı
     customer_code_col = find_column(df, ['Cari Kodu', 'Müşter Kodu', 'Müşteri Kodu', 'Customer Code'])
     customer_name_col = find_column(df, ['Cari Adı', 'Müşteri Adı', 'Customer Name', 'Cari Ad'])
-    product_code_col = find_column(df, ['Ana Urun Kodu', 'Ana Ürün Kodu', 'Product Code', 'Urun Kodu', 'Ürün Kodu'])
-    product_name_col = find_column(df, ['Ana Urun Adı', 'Ana Ürün Adı', 'Product Name', 'Urun Adı', 'Ürün Adı'])
+    # ÜRÜN KODU: Özel mantık - Excel'de sütun adı yanlış olabilir, format kontrolü yapacağız
+    # Önce "Ana Urun Kodu" sütununu bul
+    product_code_col = None
+    for col_name in ['Ana Urun Kodu', 'Ana Ürün Kodu', 'Malz. Kodu', 'Malz Kodu', 'Product Code', 'Urun Kodu', 'Ürün Kodu']:
+        product_code_col = find_column(df, [col_name], exact_only=True)
+        if product_code_col:
+            break
+    # Eğer tam eşleşme bulunamadıysa, daha geniş arama yap
+    if not product_code_col:
+        product_code_col = find_column(df, ['Ana Urun Kodu', 'Ana Ürün Kodu', 'Malz. Kodu', 'Product Code', 'Urun Kodu', 'Ürün Kodu'])
+    
+    # ÖZEL DURUM: Eğer "Ana Urun Kodu" sütununda ürün kodu formatı yoksa, "Müşter Kodu" sütununu kontrol et
+    # (Bazı Excel dosyalarında sütunlar karışık olabilir)
+    if product_code_col and len(df) > 0:
+        # İlk birkaç satırı kontrol et - ürün kodu formatında mı?
+        sample_values = []
+        for idx in range(min(5, len(df))):
+            try:
+                val = str(df.iloc[idx].get(product_code_col, '')).strip()
+                if val and val != 'nan' and len(val) > 5:
+                    sample_values.append(val)
+            except:
+                pass
+        
+        # Ürün kodu formatı kontrolü: _ içermeli, sayı ve harf kombinasyonu olmalı (örn: 20141BYKN_00000000000083)
+        has_product_code_format = False
+        for val in sample_values[:3]:  # İlk 3 değeri kontrol et
+            if val and '_' in val and any(c.isdigit() for c in val) and any(c.isalpha() for c in val) and len(val) > 10:
+                has_product_code_format = True
+                break
+        
+        if not has_product_code_format and len(sample_values) > 0:
+            # "Ana Urun Kodu" sütununda ürün kodu yok, "Müşter Kodu" sütununu dene
+            print(f"⚠️  'Ana Urun Kodu' sütununda ürün kodu formatı bulunamadı (örnek: '{sample_values[0][:50] if sample_values else 'YOK'}'), 'Müşter Kodu' sütunu kontrol ediliyor...")
+            muster_kodu_col = find_column(df, ['Müşter Kodu', 'Müşteri Kodu', 'Cari Kodu'])
+            if muster_kodu_col:
+                # "Müşter Kodu" sütunundaki değerleri kontrol et
+                muster_sample_values = []
+                for idx in range(min(5, len(df))):
+                    try:
+                        val = str(df.iloc[idx].get(muster_kodu_col, '')).strip()
+                        if val and val != 'nan' and len(val) > 5:
+                            muster_sample_values.append(val)
+                    except:
+                        pass
+                
+                # Ürün kodu formatı var mı?
+                for val in muster_sample_values[:3]:
+                    if val and '_' in val and any(c.isdigit() for c in val) and any(c.isalpha() for c in val) and len(val) > 10:
+                        print(f"✅ 'Müşter Kodu' sütununda ürün kodu formatı bulundu! (örnek: '{val}') Bu sütun ürün kodu olarak kullanılacak.")
+                        product_code_col = muster_kodu_col
+                        break
+    product_name_col = find_column(df, ['Ana Urun Adı', 'Ana Ürün Adı', 'Product Name', 'Urun Adı', 'Ürün Adı', 'Malz. Adı'])
     # Miktar - "Miktar" veya "Mik" olabilir
     quantity_col = find_column(df, ['Miktar', 'Mik', 'Quantity', 'Mik.', 'Qty'])
     
@@ -131,15 +204,31 @@ def load_orders_from_excel(excel_path, tolerance_min=5.0, tolerance_max=10.0, ex
     if not delivery_date_col:
         print("⚠️  'Teslim Tarihi' sütunu bulunamadı, sipariş tarihinden 15 gün sonra hesaplanacak")
     
-    print(f"✅ Sütunlar bulundu:")
+    print(f"\n✅ Sütunlar bulundu:")
     print(f"   Sipariş Tarihi: {order_date_col}")
     print(f"   Teslim Tarihi: {delivery_date_col or 'Yok (otomatik hesaplanacak)'}")
     print(f"   Sipariş No: {order_no_col}")
     print(f"   Cari Kodu: {customer_code_col}")
     print(f"   Cari Adı: {customer_name_col}")
-    print(f"   Ana Ürün Kodu: {product_code_col}")
+    print(f"   ⭐ Ana Ürün Kodu: {product_code_col} ⭐ (ÖNEMLİ: Bu sütun ürün kodlarını içermeli!)")
     print(f"   Ana Ürün Adı: {product_name_col}")
     print(f"   Miktar: {quantity_col}")
+    
+    # Ürün kodu sütununun müşteri adı ile karışmadığından emin ol (sadece gerçekten aynıysa uyar)
+    # NOT: Eğer product_code_col "Müşter Kodu" sütunundan alındıysa, bu normaldir ve uyarı vermeyiz
+    original_product_code_col_name = None
+    if product_code_col:
+        for col_name in ['Ana Urun Kodu', 'Ana Ürün Kodu', 'Malz. Kodu']:
+            if find_column(df, [col_name], exact_only=True) == product_code_col:
+                original_product_code_col_name = col_name
+                break
+    
+    # Eğer product_code_col "Ana Urun Kodu" gibi normal bir sütunsa ve customer_name_col ile çakışıyorsa uyar
+    if (product_code_col and customer_name_col and product_code_col == customer_name_col and 
+        original_product_code_col_name):
+        error_msg = f"HATA: '{original_product_code_col_name}' sütunu ile 'Müşteri Adı' sütunu aynı sütunu işaret ediyor: '{product_code_col}'. Excel dosyasını kontrol edin!"
+        print(f"\n❌ {error_msg}")
+        raise ValueError(error_msg)
     
     # Veriyi çıkar
     orders_data = []
@@ -154,6 +243,19 @@ def load_orders_from_excel(excel_path, tolerance_min=5.0, tolerance_max=10.0, ex
             customer_name = str(row[customer_name_col]).strip() if pd.notna(row[customer_name_col]) else None
             product_stock_code = str(row[product_code_col]).strip() if pd.notna(row[product_code_col]) else None
             product_name = str(row[product_name_col]).strip() if pd.notna(row[product_name_col]) else None
+            
+            # DEBUG: İlk 5 satır için ne okunduğunu göster
+            if idx < 5:
+                print(f"🔍 DEBUG Satır {idx+1}:")
+                print(f"   - Sütun '{product_code_col}' → Ürün Kodu: '{product_stock_code}'")
+                print(f"   - Sütun '{customer_name_col}' → Müşteri: '{customer_name[:40] if customer_name else None}...'")
+                print(f"   - Sipariş No: '{order_no}'")
+                # Ürün kodunun geçerli olup olmadığını kontrol et
+                if product_stock_code:
+                    # Ürün kodunun tipik formatını kontrol et (örn: harf+sayı kombinasyonu)
+                    is_valid_format = len(product_stock_code) > 5 and any(c.isdigit() for c in product_stock_code) and any(c.isalpha() for c in product_stock_code)
+                    if not is_valid_format:
+                        print(f"   ⚠️  UYARI: Ürün kodu formatı şüpheli görünüyor! (Müşteri adı gibi görünüyor olabilir)")
             
             # Opsiyonel alanlar
             order_ref_code = str(row[order_ref_col]).strip() if order_ref_col and pd.notna(row[order_ref_col]) else None
@@ -328,13 +430,36 @@ def load_orders_from_excel(excel_path, tolerance_min=5.0, tolerance_max=10.0, ex
                     order_id = result['id'] if isinstance(result, dict) else result[0]
             
             # Sipariş kalemlerini ekle
-            for row in order_group:
+            for row_idx, row in enumerate(order_group):
+                # Debug: İlk birkaç satır için ne okunduğunu göster
+                if row_idx < 2:
+                    print(f"🔍 DEBUG order_group[{row_idx}]: product_stock_code='{row.get('product_stock_code', 'YOK')}', customer_name='{row.get('customer_name', 'YOK')[:30]}...'")
+                
+                product_stock_code_clean = str(row.get('product_stock_code', '')).strip() if row.get('product_stock_code') else ''
+                if not product_stock_code_clean or product_stock_code_clean == 'nan' or product_stock_code_clean == '':
+                    print(f"  ⚠️  DEBUG: product_stock_code boş! Row keys: {list(row.keys())}")
+                    continue
+                
                 # Ürünü bul (Ana Ürün Kodu ile products.stock_code eşleştirmesi)
-                cursor.execute("SELECT id FROM products WHERE stock_code = %s", (row['product_stock_code'],))
+                # ÖNCE TAM EŞLEŞME DENE (en hızlı ve güvenli)
+                cursor.execute("SELECT id, stock_code FROM products WHERE stock_code = %s LIMIT 1", (product_stock_code_clean,))
                 product_result = cursor.fetchone()
+                
+                if not product_result:
+                    # Boşlukları temizleyip tekrar dene
+                    cleaned_code = product_stock_code_clean.strip()
+                    if cleaned_code != product_stock_code_clean:
+                        cursor.execute("SELECT id, stock_code FROM products WHERE stock_code = %s LIMIT 1", (cleaned_code,))
+                        product_result = cursor.fetchone()
+                
+                if not product_result:
+                    # Büyük/küçük harf duyarsız arama (son çare)
+                    cursor.execute("SELECT id, stock_code FROM products WHERE LOWER(TRIM(stock_code)) = LOWER(TRIM(%s)) LIMIT 1", (product_stock_code_clean,))
+                    product_result = cursor.fetchone()
                 
                 if product_result:
                     product_id = product_result['id'] if isinstance(product_result, dict) else product_result[0]
+                    matched_stock_code = product_result['stock_code'] if isinstance(product_result, dict) else product_result[1]
                     
                     cursor.execute("""
                         INSERT INTO order_items (
@@ -355,9 +480,31 @@ def load_orders_from_excel(excel_path, tolerance_min=5.0, tolerance_max=10.0, ex
                     ))
                     
                     inserted_items += 1
+                    print(f"  ✅ Kalem eklendi: {product_stock_code_clean} → {matched_stock_code} (Miktar: {row['quantity']})")
                 else:
                     skipped_items += 1
-                    print(f"⚠️  Ürün bulunamadı: {row['product_stock_code']} (Sipariş: {order_no})")
+                    # Daha detaylı log - toplam ürün sayısı ve örnek kodlar
+                    cursor.execute("SELECT COUNT(*) as total FROM products")
+                    total_count = cursor.fetchone()
+                    # RealDictCursor kullanıldığı için dictionary döner
+                    total = total_count['total'] if total_count and isinstance(total_count, dict) else (total_count[0] if total_count else 0)
+                    
+                    # Benzer kod araması yap (ilk kısmı eşleşen)
+                    code_prefix = product_stock_code_clean.split('_')[0] if '_' in product_stock_code_clean else product_stock_code_clean[:10]
+                    cursor.execute("SELECT stock_code FROM products WHERE stock_code LIKE %s LIMIT 5", (f"{code_prefix}%",))
+                    similar_products = cursor.fetchall()
+                    similar_codes = [p['stock_code'] if isinstance(p, dict) else (p[0] if isinstance(p, (list, tuple)) else str(p)) for p in similar_products]
+                    
+                    print(f"  ❌ Ürün bulunamadı: '{product_stock_code_clean}' (Sipariş: {order_no})")
+                    print(f"     Toplam products tablosunda {total} ürün var")
+                    if similar_codes:
+                        print(f"     Benzer kodlar (ilk {len(similar_codes)}): {similar_codes}")
+                    else:
+                        # İlk 3 ürün kodunu örnek olarak al
+                        cursor.execute("SELECT stock_code FROM products LIMIT 3")
+                        sample_products = cursor.fetchall()
+                        sample_codes = [p['stock_code'] if isinstance(p, dict) else (p[0] if isinstance(p, (list, tuple)) else str(p)) for p in sample_products]
+                        print(f"     Örnek stock_code'lar: {sample_codes}")
         
         conn.commit()
         

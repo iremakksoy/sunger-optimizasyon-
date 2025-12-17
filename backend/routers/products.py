@@ -114,3 +114,25 @@ async def upload_products(file: UploadFile = File(...)):
         import traceback
         traceback.print_exc()
         raise HTTPException(status_code=500, detail=f"Ürün yükleme hatası: {str(e)}")
+
+@router.delete("/all")
+async def delete_all_products():
+    """TÜM ÜRÜN KATALOĞUNU SİL (DİKKATLİ KULLAN!)"""
+    try:
+        # Önce kaç kayıt olduğunu sayalım
+        count_result = Database.execute_one("SELECT COUNT(*) as count FROM products")
+        count = count_result['count'] if count_result else 0
+        
+        if count > 0:
+            # Tüm ürün kayıtlarını sil
+            Database.execute_query("DELETE FROM products", fetch=False)
+        
+        return {
+            "message": f"Tüm ürün kataloğu silindi ({count} adet)",
+            "deleted_count": count
+        }
+    except Exception as e:
+        import traceback
+        print(f"Tüm ürün silme hatası: {e}")
+        print(traceback.format_exc())
+        raise HTTPException(status_code=500, detail=f"Tüm ürün silme hatası: {str(e)}")

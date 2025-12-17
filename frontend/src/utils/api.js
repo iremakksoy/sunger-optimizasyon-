@@ -45,6 +45,8 @@ export const ordersAPI = {
   }),
   delete: (id) => api.delete(`/orders/${id}`),
   bulkDelete: (orderIds) => api.post('/orders/bulk-delete', { order_ids: orderIds }),
+  deleteAll: () => api.delete('/orders/all'),
+  debugStats: () => api.get('/orders/debug/stats'),
 }
 
 export const productsAPI = {
@@ -55,6 +57,7 @@ export const productsAPI = {
   upload: (formData) => api.post('/products/upload', formData, {
     headers: { 'Content-Type': 'multipart/form-data' }
   }),
+  deleteAll: () => api.delete('/products/all'),
 }
 
 export const optimizationAPI = {

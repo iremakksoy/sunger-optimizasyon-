@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { productsAPI } from '../utils/api'
-import { MagnifyingGlassIcon } from '@heroicons/react/24/outline'
+import { MagnifyingGlassIcon, TrashIcon } from '@heroicons/react/24/outline'
 import toast from 'react-hot-toast'
 
 export default function Products() {
@@ -69,13 +69,62 @@ export default function Products() {
     await fetchProducts()
   }
 
+  const handleDeleteAll = async () => {
+    // İlk onay
+    const firstConfirm = window.confirm(
+      `TÜM ÜRÜN KATALOĞUNU SİLMEK İSTEDİĞİNİZDEN EMİN MİSİNİZ?\n\n` +
+      `Bu işlem ${totalCount.toLocaleString('tr-TR')} ürünü kalıcı olarak silecektir.\n` +
+      `Bu işlem GERİ ALINAMAZ!\n\n` +
+      `Devam etmek için "Tamam" yazın:`
+    )
+
+    if (!firstConfirm) {
+      toast.error('İşlem iptal edildi')
+      return
+    }
+
+    // İkinci onay (kullanıcı "Tamam" yazmalı)
+    const userInput = window.prompt(
+      `SON UYARI: Bu işlem ${totalCount.toLocaleString('tr-TR')} ürünü kalıcı olarak silecek!\n\n` +
+      `Devam etmek için "SİL" yazın:`
+    )
+
+    if (userInput !== 'SİL') {
+      toast.error('İşlem iptal edildi')
+      return
+    }
+
+    try {
+      const response = await productsAPI.deleteAll()
+      toast.success(response.data.message || 'Tüm ürün kataloğu silindi')
+      setTotalCount(0)
+      setPage(1)
+      await fetchProducts()
+    } catch (error) {
+      console.error('Tüm ürün silme hatası:', error)
+      toast.error(error.response?.data?.detail || 'Ürünler silinirken hata oluştu')
+    }
+  }
+
   return (
     <div>
       <div className="flex justify-between items-center mb-8">
         <h1 className="text-3xl font-bold text-gray-900">Ürün Kataloğu</h1>
-        <Link to="/products/upload" className="btn-primary">
-          Ürün Yükle
-        </Link>
+        <div className="flex gap-2">
+          <Link to="/products/upload" className="btn-primary">
+            Ürün Yükle
+          </Link>
+          {totalCount > 0 && (
+            <button
+              onClick={handleDeleteAll}
+              className="btn-danger flex items-center gap-2"
+              title="Tüm ürün kataloğunu sil (Dikkatli kullanın!)"
+            >
+              <TrashIcon className="h-5 w-5" />
+              Tümünü Sil
+            </button>
+          )}
+        </div>
       </div>
 
       {/* Search */}

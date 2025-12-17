@@ -203,6 +203,18 @@ async def bulk_delete_orders(request: dict):
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
+@router.delete("/all")
+async def delete_all_orders():
+    """Tüm sipariş kayıtlarını sil"""
+    try:
+        deleted_count = Database.execute_query("DELETE FROM orders", fetch=False)
+        return {
+            "message": f"Tüm sipariş kayıtları silindi ({deleted_count} adet)",
+            "deleted_count": deleted_count
+        }
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
 @router.post("/delete-from-excel")
 async def delete_orders_from_excel(file: UploadFile = File(...)):
     """Excel dosyasından sipariş silme
@@ -288,4 +300,108 @@ async def delete_orders_from_excel(file: UploadFile = File(...)):
         error_msg = traceback.format_exc()
         print(f"❌ Excel'den sipariş silme hatası: {error_msg}")
         raise HTTPException(status_code=500, detail=f"Excel'den sipariş silme hatası: {str(e)}")
+
+@router.get("/debug/stats")
+async def debug_order_stats():
+    """Debug: Sipariş ve kalem istatistikleri"""
+    try:
+        # Toplam sipariş sayısı
+        total_orders = Database.execute_one("SELECT COUNT(*) as count FROM orders")
+        
+        # Toplam order_items sayısı
+        total_order_items = Database.execute_one("SELECT COUNT(*) as count FROM order_items")
+        
+        # Products ile eşleşen order_items sayısı
+        matched_items = Database.execute_one("""
+            SELECT COUNT(*) as count 
+            FROM order_items oi
+            INNER JOIN products p ON oi.product_id = p.id
+        """)
+        
+        # Products ile eşleşmeyen order_items sayısı (product_id NULL veya product yok)
+        unmatched_items = Database.execute_one("""
+            SELECT COUNT(*) as count 
+            FROM order_items oi
+            LEFT JOIN products p ON oi.product_id = p.id
+            WHERE p.id IS NULL OR oi.product_id IS NULL
+        """)
+        
+        # Toplam ürün sayısı
+        total_products = Database.execute_one("SELECT COUNT(*) as count FROM products")
+        
+        # Örnek ürün kodları (ilk 10)
+        sample_products = Database.execute_query("SELECT stock_code FROM products LIMIT 10")
+        
+        # Status bazında order_items dağılımı
+        items_by_status = Database.execute_query("""
+            SELECT status, COUNT(*) as count 
+            FROM order_items 
+            GROUP BY status
+        """)
+        
+        # Son 10 order'ın kalem sayıları
+        recent_orders_items = Database.execute_query("""
+            SELECT 
+                o.id, 
+                o.order_no, 
+                COUNT(oi.id) as item_count,
+                COUNT(CASE WHEN p.id IS NOT NULL THEN 1 END) as matched_items,
+                COUNT(CASE WHEN p.id IS NULL THEN 1 END) as unmatched_items
+            FROM orders o
+            LEFT JOIN order_items oi ON o.id = oi.order_id
+            LEFT JOIN products p ON oi.product_id = p.id
+            GROUP BY o.id, o.order_no
+            ORDER BY o.id DESC
+            LIMIT 10
+        """)
+        
+        # Örnek order_items (product_id NULL olanlar)
+        sample_unmatched = Database.execute_query("""
+            SELECT 
+                oi.id,
+                oi.order_id,
+                oi.product_id,
+                oi.product_name,
+                o.order_no,
+                (SELECT stock_code FROM products WHERE id = oi.product_id) as matched_product_code
+            FROM order_items oi
+            LEFT JOIN orders o ON oi.order_id = o.id
+            WHERE oi.product_id IS NULL
+            LIMIT 5
+        """)
+        
+        return {
+            "total_orders": total_orders['count'] if total_orders else 0,
+            "total_order_items": total_order_items['count'] if total_order_items else 0,
+            "matched_order_items": matched_items['count'] if matched_items else 0,
+            "unmatched_order_items": unmatched_items['count'] if unmatched_items else 0,
+            "total_products": total_products['count'] if total_products else 0,
+            "sample_products": [p['stock_code'] for p in sample_products] if sample_products else [],
+            "items_by_status": {row['status']: row['count'] for row in items_by_status} if items_by_status else {},
+            "recent_orders": [
+                {
+                    "order_id": row['id'],
+                    "order_no": row['order_no'],
+                    "total_items": row['item_count'],
+                    "matched_items": row['matched_items'],
+                    "unmatched_items": row['unmatched_items']
+                }
+                for row in recent_orders_items
+            ] if recent_orders_items else [],
+            "sample_unmatched_items": [
+                {
+                    "item_id": row['id'],
+                    "order_id": row['order_id'],
+                    "order_no": row['order_no'],
+                    "product_id": row['product_id'],
+                    "product_name": row['product_name'],
+                    "matched_product_code": row['matched_product_code']
+                }
+                for row in sample_unmatched
+            ] if sample_unmatched else []
+        }
+    except Exception as e:
+        import traceback
+        traceback.print_exc()
+        raise HTTPException(status_code=500, detail=f"Debug istatistikleri alınamadı: {str(e)}")
 

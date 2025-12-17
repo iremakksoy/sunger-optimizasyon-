@@ -42,6 +42,18 @@ class OptimizationService3D:
     @staticmethod
     def get_order_items_with_dns(order_ids: List[int]) -> List[Dict]:
         """Optimizasyon için sipariş kalemlerini DNS bilgisiyle getir"""
+        # Önce tüm durumları kontrol et (debug için)
+        all_status_query = """
+            SELECT oi.status, COUNT(*) as count
+            FROM order_items oi
+            WHERE oi.order_id = ANY(%s)
+            GROUP BY oi.status
+        """
+        all_status = Database.execute_query(all_status_query, (order_ids,))
+        print(f"  📊 Order_items durumları: {[(s['status'], s['count']) for s in all_status] if all_status else 'Hiç order_items yok'}")
+        
+        # Status kontrolünü kaldırdık - tüm order_items'ları alıyoruz (pending, planned, cut, completed hepsi)
+        # Çünkü kullanıcı siparişleri yeniden optimize etmek isteyebilir
         query = """
             SELECT 
                 oi.id,
@@ -49,6 +61,7 @@ class OptimizationService3D:
                 oi.product_id,
                 oi.quantity,
                 oi.original_quantity,
+                oi.status as item_status,
                 p.stock_code,
                 p.stock_name,
                 p.width as product_width,
@@ -63,7 +76,6 @@ class OptimizationService3D:
             INNER JOIN orders o ON oi.order_id = o.id
             INNER JOIN products p ON oi.product_id = p.id
             WHERE oi.order_id = ANY(%s)
-            AND oi.status = 'pending'
             ORDER BY oi.order_id, oi.id
         """
         return Database.execute_query(query, (order_ids,))

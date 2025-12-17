@@ -11,6 +11,8 @@ router = APIRouter(prefix="/optimization", tags=["optimization"])
 async def run_optimization_task(session_id: int):
     """Arka planda optimizasyon çalıştır"""
     try:
+        print(f"🔄 Optimizasyon başlatılıyor: Session ID = {session_id}")
+        
         # Session'ı processing olarak işaretle
         Database.execute_query(
             "UPDATE optimization_sessions SET status = 'processing', started_at = CURRENT_TIMESTAMP WHERE id = %s",
@@ -25,19 +27,38 @@ async def run_optimization_task(session_id: int):
         )
         
         if not session:
+            print(f"❌ Session bulunamadı: {session_id}")
             return
         
+        print(f"📦 Sipariş kalemleri getiriliyor: {session['order_ids']}")
         order_items = OptimizationService.get_order_items_for_optimization(session['order_ids'])
+        print(f"✅ {len(order_items)} sipariş kalemi bulundu")
+        
+        if not order_items:
+            print("⚠️  Sipariş kalemi bulunamadı! Optimizasyon yapılamayacak.")
+            Database.execute_query(
+                "UPDATE optimization_sessions SET status = 'failed', completed_at = CURRENT_TIMESTAMP WHERE id = %s",
+                (session_id,),
+                fetch=False
+            )
+            print("❌ Optimizasyon başarısız: Sipariş kalemi bulunamadı. Siparişler silinmedi, ürün kataloğunu kontrol edin.")
+            return
         
         # Kaynak ürünleri getir
         source_products = OptimizationService.get_available_source_products()
+        print(f"📦 {len(source_products)} kaynak ürün bulundu")
         
         # Optimizasyonu çalıştır
+        print("🔧 Optimizasyon çalıştırılıyor...")
         plans = OptimizationService.optimize_cutting(order_items, source_products)
+        print(f"✅ {len(plans)} kesim planı oluşturuldu")
         
         # Planları kaydet
         if plans:
             OptimizationService.save_cutting_plans(session_id, plans)
+            print(f"💾 {len(plans)} plan kaydedildi")
+        else:
+            print("⚠️  Hiç plan oluşturulamadı")
         
         # Session'ı tamamlandı olarak işaretle
         Database.execute_query(
@@ -46,13 +67,18 @@ async def run_optimization_task(session_id: int):
             fetch=False
         )
         
-        # Rapor oluştur
+        # Rapor oluştur (plan olsun ya da olmasın)
+        print("📊 Rapor oluşturuluyor...")
         _generate_report(session_id)
         
+        print(f"✅ Optimizasyon tamamlandı: Session ID = {session_id}")
+        
     except Exception as e:
-        print(f"Optimizasyon hatası: {e}")
+        print(f"❌ Optimizasyon hatası: {e}")
+        import traceback
+        traceback.print_exc()
         Database.execute_query(
-            "UPDATE optimization_sessions SET status = 'failed' WHERE id = %s",
+            "UPDATE optimization_sessions SET status = 'failed', completed_at = CURRENT_TIMESTAMP WHERE id = %s",
             (session_id,),
             fetch=False
         )
@@ -62,8 +88,11 @@ def _generate_report(session_id: int):
     try:
         from services.report_service import ReportService
         ReportService.create_report(session_id)
+        print(f"✅ Rapor oluşturuldu: Session ID = {session_id}")
     except Exception as e:
-        print(f"Rapor oluşturma hatası: {e}")
+        print(f"❌ Rapor oluşturma hatası: {e}")
+        import traceback
+        traceback.print_exc()
 
 @router.post("/create", response_model=OptimizationSessionResponse)
 async def create_optimization(data: OptimizationCreate, background_tasks: BackgroundTasks):
